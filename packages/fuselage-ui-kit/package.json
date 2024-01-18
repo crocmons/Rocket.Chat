@@ -27,8 +27,8 @@
     "access": "public"
   },
   "scripts": {
-    "dev": "tsc --watch --preserveWatchOutput -p tsconfig-esm.json",
-    "build": "run-s .:build:clean .:build:esm .:build:cjs",
+    "dev": "node init && tsc --watch --preserveWatchOutput -p tsconfig-esm.json",
+    "build": "node init && run-s .:build:clean .:build:esm .:build:cjs",
     ".:build:clean": "rimraf dist",
     ".:build:esm": "tsc -p tsconfig-esm.json",
     ".:build:cjs": "tsc -p tsconfig-cjs.json",
@@ -36,7 +36,7 @@
     "typecheck": "tsc --noEmit",
     "docs": "cross-env NODE_ENV=production build-storybook -o ../../static/fuselage-ui-kit",
     "storybook": "start-storybook -p 6006 --no-version-updates",
-    "build-storybook": "cross-env NODE_ENV=production build-storybook",
+    "build-storybook": "node init && cross-env NODE_ENV=production build-storybook",
     "bump-next": "bump-next"
   },
   "peerDependencies": {
